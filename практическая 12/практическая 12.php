@@ -91,8 +91,67 @@
     <?php
     if (isset($_GET['str4'])) {
         $of = [];
+        $get = $_GET['str4'];
+        $len = strlen($get);
+        for ($i = 0; $i < $len; $i++) {
+            $est = false; 
+            foreach ($of as $sim) {
+                if ($get[$i] == $sim) {
+                    $est = true;
+                }
+            }
+            if ($est == false) {
+                $of[] = $get[$i];
+            }
+        }
+        echo "Различных символов: " . count($of) . "<br>";
+        foreach ($of as $sim1) {
+            echo $sim1 . " ";
+        }
     }
-
+    ?>
+    <h2>задание 5</h2>
+    <form>
+        <input name="str5">
+    </form>
+    <?php
+    $r = $t = $k = 0;
+    if(isset($_GET['str5'])) {
+        $str5 = $_GET['str5'];
+        $len = strlen($str5);
+        for($i = 0; $i < $len; $i++) {
+            if($str5[$i] == 'r') {
+                $r += 1;
+            } elseif ($str5[$i] == 'k') {
+                $k += 1;
+            } elseif ($str5[$i] == 't') {
+                $t += 1;
+            }
+        }
+        echo "r = $r, k = $k, t = $t";
+    }
+    ?>
+    <h2>задание 6</h2>
+    <form>
+        <input name="str6">
+    </form>
+    <?php
+    function strnotspace($str) {
+        if(isset($_GET['str6'])) {
+            $str = $_GET['str6'];
+            $len = strlen($str);
+            for($i = 0; $i < $len; $i++) {
+                if($str[$i] == ' ' and $str[$i+1] == ' ') {
+                    $str[$i] = ' ';
+                }
+            }
+            echo $str;
+        }
+    }
+    if(isset($_GET['str6'])){
+        $str6 = $_GET['str6'];
+        strnotspace($str6);
+    }
     ?>
 </body>
 </html>
