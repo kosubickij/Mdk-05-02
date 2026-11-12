@@ -153,5 +153,81 @@
         strnotspace($str6);
     }
     ?>
+    <h2>задание 7</h2>
+    <form>
+        <input name="str7">
+    </form>
+    <?php
+    $of = [];
+    if(isset($_GET['str7'])) {
+        $str = $_GET['str7'];
+        $len = strlen($str);
+        $of[] = 0;
+        for($i = 0; $i < $len; $i++) {
+            if($str[$i] == ' ') {
+                $of[] = $i - 1;
+            }
+        }
+        $of[] = $len - 1;
+        for($j = 0; $j < count($of); $j++) {
+            for($k = 0; $k < 2; $k++) {
+                $of[0] = (int)$of[0];
+                $of[1] = (int)$of[1];
+                $res = $of[1] - $of[0];
+                array_splice($of, 0, 1);
+                array_splice($of, 0, 1);
+                echo "$res ";
+            }
+        }
+        foreach($of as $nums) {
+            echo "$nums ";
+        }
+        echo "<br>$res";
+    }
+    ?>
+    <h2>задание 8</h2>
+    <form>
+        <input name="str8">
+    </form>
+    <?php
+    if(isset($_GET['str8'])) {
+        $str = $_GET['str8'];
+        $suma = 0;
+        $of = [];
+        $len = strlen($str);
+        for($i = 0; $i < $len; $i++) {
+            if($str[$i] == 'a') {
+                $suma += 1;
+            } elseif ($str[$i] != 'a' and $suma > 0) {
+                $of[] = $suma;
+                $suma = 0;
+        }
+        }
+        $maxa = max($of);
+        echo "$maxa";
+    }
+    ?>
+    <h2>задание 9</h2>
+    <form>
+        <input name="str9">
+    </form>
+    <?php
+    if(isset($_GET['str9'])) {
+        $str = $_GET['str9'];
+        $res = "";
+        $in = false; 
+        for ($i = 0; $i < strlen($str); $i++) {
+            $c = $str[$i];
+            if ($c == '(') {
+                $in = true; 
+            } elseif ($c == ')') {
+                $in = false;
+            } elseif ($in == false) {
+                $res .= $c;
+            }
+        }
+        echo $res;
+    }
+    ?>
 </body>
 </html>
