@@ -8,7 +8,6 @@
 <body>
     <h2>задание 1</h2>
     <?php
-    function num1($a){}
     $arr1 = [1.2, 3.2, 5.6, 1.2, 0, 6.0];
     $t = array_search(0, $arr1);
     if ($t !== false) {
@@ -56,11 +55,25 @@
     ?>
     <h2>задание 7</h2>
     <?php
-
+    $arr7 = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
+    function protsentofarr($a) {
+        if ($a % 2 == 0) {
+            return 1;
+        } else {
+            return 0;
+        }
+    }
+    $arrsub = array_map('protsentofarr', $arr7);
+    $arrsub = array_sum($arrsub);
+    echo $arrsub / count($arr7) * 100 . '%';
     ?>
     <h2>задание 8</h2>
     <?php
-
+    $arr8 = [1.5, 2.2, 3.14, 4.1, 5.5, 6.6];
+    $arrkey = [2, 3, 5, 7, 11, 13, 17, 19];
+    $index = array_intersect(array_keys($arr8), $arrkey);
+    $sum = array_sum(array_map(function ($i) use ($arr8) {return $arr8[$i];}, $index));
+    echo $sum;
     ?>
 </body>
 </html>
