@@ -69,10 +69,23 @@
     ?>
     <h2>задание 8</h2>
     <?php
+    function isPrime(int $number, int $divisor = 2): bool
+    {
+        if ($number < 2) {
+            return false;
+        }
+        if ($divisor * $divisor > $number) {
+            return true;
+        }
+        if ($number % $divisor === 0) {
+            return false;
+        }
+
+        return isPrime($number, $divisor + 1);
+    }
     $arr8 = [1.5, 2.2, 3.14, 4.1, 5.5, 6.6];
-    $arrkey = [2, 3, 5, 7, 11, 13, 17, 19];
-    $index = array_intersect(array_keys($arr8), $arrkey);
-    $sum = array_sum(array_map(function ($i) use ($arr8) {return $arr8[$i];}, $index));
+    $primeElements = array_filter($arr8, fn($key) => isPrime($key), ARRAY_FILTER_USE_KEY);
+    $sum = array_sum($primeElements);
     echo $sum;
     ?>
 </body>
